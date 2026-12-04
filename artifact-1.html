@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafiz Abdullah | Learn Quran Online With Tajweed</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-emerald: #0B3D2E;
+            --emerald-dark: #07291F;
+            --emerald-light: #145944;
+            --accent-gold: #C9A227;
+            --accent-gold-light: #E5C358;
+            --bg-cream: #FDFBF5;
+            --bg-white: #FFFFFF;
+            --text-dark: #1C2A24;
+            --text-muted: #556B62;
+            --border-color: #E2E8F0;
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-lg: 0 10px 25px -5px rgba(11, 61, 46, 0.12);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            /* Subtle Islamic Geometric Overlay */
+            background-image: radial-gradient(var(--accent-gold) 0.5px, transparent 0.5px), radial-gradient(var(--primary-emerald) 0.5px, var(--bg-cream) 0.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            background-opacity: 0.03;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Amiri', serif;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .text-center { text-align: center; }
+        .text-gold { color: var(--accent-gold); }
+        .text-emerald { color: var(--primary-emerald); }
+
+        /* Section Headings */
+        .section-subtitle {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--primary-emerald);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-gold {
+            background-color: var(--accent-gold);
+            color: var(--primary-emerald);
+            box-shadow: 0 4px 15px rgba(201, 162, 39, 0.3);
+        }
+
+        .btn-gold:hover {
+            background-color: var(--accent-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 162, 39, 0.4);
+        }
+
+        .btn-emerald {
+            background-color: var(--primary-emerald);
+            color: #FFFFFF;
+            box-shadow: 0 4px 15px rgba(11, 61, 46, 0.2);
+        }
+
+        .btn-emerald:hover {
+            background-color: var(--emerald-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-emerald);
+            border: 2px solid var(--primary-emerald);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-emerald);
+            color: #FFFFFF;
+        }
+
+        /* Header / Navigation */
+        header {
+            background-color: rgba(253, 251, 245, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(201, 162, 39, 0.2);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-emerald);
+            color: var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            border: 2px solid var(--accent-gold);
+        }
+
+        .logo-text h2 {
+            font-size: 1.4rem;
+            color: var(--primary-emerald);
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            font-size: 0.75rem;
+            color: var(--accent-gold);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--primary-emerald);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 70px 0 90px 0;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .location-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(201, 162, 39, 0.15);
+            color: var(--primary-emerald);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            color: var(--primary-emerald);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 90%;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(11, 61, 46, 0.1);
+        }
+
+        .badge-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-emerald);
+        }
+
+        .badge-item i {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+        }
+
+        /* Hero Graphic Illustration (Quran & Tasbeeh Visual) */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .quran-card-visual {
+            width: 100%;
+            max-width: 420px;
+            height: 460px;
+            background: linear-gradient(135deg, var(--primary-emerald), var(--emerald-dark));
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            border: 3px solid var(--accent-gold);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quran-card-visual::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(201, 162, 39, 0.15) 0%, transparent 60%);
+        }
+
+        .islamic-art-icon {
+            font-size: 5.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.3));
+        }
+
+        .quran-visual-text {
+            color: #FFFFFF;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quran-visual-text h3 {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            color: var(--accent-gold);
+        }
+
+        .quran-visual-text p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about-card {
+            background-color: var(--bg-white);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box {
+            background: var(--bg-cream);
+            padding: 25px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid rgba(201, 162, 39, 0.2);
+            transition: var(--transition);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-gold);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary-emerald);
+            display: block;
+            margin-bottom: 5px;
+            font-family: 'Amiri', serif;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Courses Section */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .course-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card::top {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gold);
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-gold);
+        }
+
+        .course-icon {
+            width: 65px;
+            height: 65px;
+            background: rgba(11, 61, 46, 0.06);
+            color: var(--primary-emerald);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-icon {
+            background: var(--primary-emerald);
+            color: var(--accent-gold);
+        }
+
+        .course-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-emerald);
+            margin-bottom: 10px;
+        }
+
+        .course-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            border-radius: 24px;
+            padding: 40px 30px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--accent-gold);
+            transform: scale(1.05);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-gold);
+            color: var(--primary-emerald);
+            padding: 4px 18px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.6rem;
+            color: var(--primary-emerald);
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--primary-emerald);
+            margin-bottom: 20px;
+            font-family: 'Amiri', serif;
+        }
+
+        .price span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 400;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pricing-features li i {
+            color: var(--accent-gold);
+        }
+
+        .pricing-note {
+            margin-top: 35px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-emerald);
+            background: rgba(201, 162, 39, 0.15);
+            padding: 12px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        /* How It Works Section */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .step-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gold);
+            color: var(--primary-emerald);
+            font-weight: 700;
+            font-size: 1.3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+        }
+
+        .step-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary-emerald);
+            margin-bottom: 10px;
+        }
+
+        /* Testimonials Section */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-white);
+            border-radius: 20px;
+            padding: 35px 25px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stars {
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .client-info h4 {
+            color: var(--primary-emerald);
+            font-size: 1.05rem;
+        }
+
+        .client-info span {
+            font-size: 0.85rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* FAQ Section */
+        .faq-accordion {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--bg-white);
+            border-radius: 14px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 22px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--primary-emerald);
+            font-size: 1.05rem;
+        }
+
+        .faq-answer {
+            padding: 0 25px 22px 25px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            display: none;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+            color: var(--accent-gold);
+        }
+
+        /* Contact / Free Trial Form Section */
+        .contact-container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--bg-white);
+            border-radius: 24px;
+            padding: 45px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--primary-emerald);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            background: #FAFAFA;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
+        }
+
+        .form-submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            font-size: 1.05rem;
+        }
+
+        #form-success-msg {
+            display: none;
+            background: rgba(11, 61, 46, 0.08);
+            border: 2px solid var(--accent-gold);
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+            color: var(--primary-emerald);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-emerald);
+            color: #FFFFFF;
+            padding: 60px 0 30px 0;
+            border-top: 4px solid var(--accent-gold);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 25px;
+        }
+
+        .footer-logo h2 {
+            font-size: 2rem;
+            color: #FFFFFF;
+        }
+
+        .footer-logo p {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-divider {
+            width: 100%;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+            margin: 20px 0;
+        }
+
+        .footer-bottom {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.75);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .agency-link {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 700;
+            transition: var(--transition);
+        }
+
+        .agency-link:hover {
+            text-decoration: underline;
+            color: var(--accent-gold-light);
+        }
+
+        .ikhlaas-tag {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.5);
+            font-style: italic;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: #FFFFFF;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 9999;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 992px) {
+            .hero-grid, .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .courses-grid, .pricing-grid, .steps-grid, .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pricing-card.popular {
+                transform: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-cream);
+                flex-direction: column;
+                padding: 20px 0;
+                border-bottom: 1px solid var(--border-color);
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .courses-grid, .pricing-grid, .steps-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .about-card {
+                padding: 30px 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.1rem;
+            }
+
+            .contact-container {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-quran"></i>
+                </div>
+                <div class="logo-text">
+                    <h2>Hafiz Abdullah</h2>
+                    <span>Learn Quran Online</span>
+                </div>
+            </a>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#contact" class="btn btn-gold" style="padding: 10px 20px; font-size: 0.9rem;">Book Free Trial</a></li>
+            </ul>
+
+            <div class="hamburger" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="location-badge">
+                    <i class="fa-solid fa-location-dot"></i> Based in Saudi Arabia
+                </div>
+                <h1>Learn Quran Online With Tajweed, From Saudi Arabia</h1>
+                <p>1-on-1 Live Classes with Hafiz Abdullah for Kids & Adults in USA, UK, Canada, Pakistan & Gulf</p>
+                
+                <div class="hero-btns">
+                    <a href="#contact" class="btn btn-gold">
+                        <i class="fa-solid fa-calendar-check"></i> Book Free Trial Class
+                    </a>
+                    <a href="https://wa.me/?text=Assalamu%20Alaikum,%20I%20want%20to%20book%20a%20free%20trial%20class" class="btn btn-emerald" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp Now
+                    </a>
+                </div>
+
+                <div class="trust-badges">
+                    <div class="badge-item">
+                        <i class="fa-solid fa-kaaba"></i> Based in Saudi Arabia
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-certificate"></i> Certified Qari
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-users"></i> 100+ Students Worldwide
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-user-nurse"></i> Female Teacher Available
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Art Visual -->
+            <div class="hero-image-wrapper">
+                <div class="quran-card-visual">
+                    <div class="islamic-art-icon">
+                        <i class="fa-solid fa-book-quran"></i>
+                    </div>
+                    <div class="quran-visual-text">
+                        <h3>اقْرَأْ بِاسْمِ رَبِّكَ</h3>
+                        <p>Learn to recite with precision, Tajweed & reverence from anywhere in the world.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="about-card">
+                <div class="about-grid">
+                    <div class="about-text">
+                        <span class="section-subtitle">Teacher Profile</span>
+                        <h2 class="section-title">Meet Your Teacher - Hafiz Abdullah</h2>
+                        <p>Hafiz Abdullah is a Certified Qari based in Saudi Arabia with years of experience teaching Nazra, Hifz, Tajweed and Tafseer to students in USA, UK, Canada, Pakistan and Gulf.</p>
+                        <p>Patient, friendly and fluent in Urdu, English & Arabic, providing personalized attention tailored to each student's learning pace.</p>
+                        <a href="#contact" class="btn btn-outline" style="margin-top: 10px;">
+                            Start Learning Today <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <span class="stat-number">100+</span>
+                            <span class="stat-label">Students Taught</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">5+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">10+</span>
+                            <span class="stat-label">Countries Reached</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number">4.9 ★</span>
+                            <span class="stat-label">Parent Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section class="section-padding" id="courses">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Our Programs</span>
+                <h2 class="section-title">Online Quran Courses Offered</h2>
+                <p class="section-desc">Comprehensive Islamic learning programs designed for children and adults at all proficiency levels.</p>
+            </div>
+
+            <div class="courses-grid">
+                <!-- Course 1 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3>Noorani Qaida</h3>
+                    <p>For beginners & kids. Build a strong foundation in Arabic letters, pronunciation, and basic recitation rules.</p>
+                </div>
+
+                <!-- Course 2 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fa-solid fa-hands-praying"></i>
+                    </div>
+                    <h3>Nazra Quran</h3>
+                    <p>Read the Holy Quran fluently with correct pronunciation, Makharij, and proper rhythm.</p>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h3>Hifz-e-Quran</h3>
+                    <p>Structured Quran memorization program complete with daily revision plans and tracking.</p>
+                </div>
+
+                <!-- Course 4 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <h3>Tajweed & Qirat</h3>
+                    <p>Master advanced Tajweed rules and beautify your voice with classical Qirat styles.</p>
+                </div>
+
+                <!-- Course 5 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fa-solid fa-language"></i>
+                    </div>
+                    <h3>Tarjuma & Tafseer</h3>
+                    <p>Understand the deep meanings, context, and practical lessons behind the Divine Revelation.</p>
+                </div>
+
+                <!-- Course 6 -->
+                <div class="course-card">
+                    <div class="course-icon">
+                        <i class="fa-solid fa-child"></i>
+                    </div>
+                    <h3>Islamic Studies for Kids</h3>
+                    <p>Essential Islamic knowledge including Daily Duas, Namaz method, Sunnahs, and Islamic manners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section-padding" id="pricing">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Affordable Tuition</span>
+                <h2 class="section-title">Simple & Transparent Pricing</h2>
+                <p class="section-desc">Choose your region's package. High-quality 1-on-1 Quran education made accessible globally.</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Pakistan -->
+                <div class="pricing-card">
+                    <h3>Pakistan Plan</h3>
+                    <div class="price">Rs 5,000 <span>/ month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 5 Days a Week</li>
+                        <li><i class="fa-solid fa-check"></i> 30 Min Live Class</li>
+                        <li><i class="fa-solid fa-check"></i> 1-on-1 Personal Attention</li>
+                        <li><i class="fa-solid fa-check"></i> Flexible Timings</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%;">Enroll Now</a>
+                </div>
+
+                <!-- Saudi / UAE -->
+                <div class="pricing-card popular">
+                    <span class="popular-badge">Most Popular</span>
+                    <h3>Saudi / UAE Plan</h3>
+                    <div class="price">120 SAR <span>/ month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 5 Days a Week</li>
+                        <li><i class="fa-solid fa-check"></i> 30 Min Live Class</li>
+                        <li><i class="fa-solid fa-check"></i> Direct KSA Educator</li>
+                        <li><i class="fa-solid fa-check"></i> Arabic / English Support</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-gold" style="width: 100%;">Enroll Now</a>
+                </div>
+
+                <!-- USA / UK / Canada -->
+                <div class="pricing-card">
+                    <h3>USA / UK / Canada</h3>
+                    <div class="price">$50 <span>/ month</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fa-solid fa-check"></i> 5 Days a Week</li>
+                        <li><i class="fa-solid fa-check"></i> 30 Min Live Class</li>
+                        <li><i class="fa-solid fa-check"></i> Convenient Time Slots</li>
+                        <li><i class="fa-solid fa-check"></i> English Medium Instruction</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-outline" style="width: 100%;">Enroll Now</a>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <div class="pricing-note">
+                    🎁 First 2 Trial Classes FREE — No Advance Fee Required!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section-padding" id="how-it-works">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Getting Started</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-desc">Start your child's spiritual journey in three easy steps.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Book Free Trial</h3>
+                    <p>Fill out the quick form below to request your free 2-day trial session.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Meet Teacher on Zoom</h3>
+                    <p>Connect with Hafiz Abdullah live on Zoom for your initial assessment class.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Start Learning</h3>
+                    <p>Choose your preferred regular schedule and continue your Quran learning journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section-padding" id="testimonials">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Parent Feedback</span>
+                <h2 class="section-title">What Parents Say</h2>
+                <p class="section-desc">Trusted by Muslim families worldwide for exceptional Tajweed and gentle teaching.</p>
+            </div>
+
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Hafiz Abdullah is exceptionally patient with my 7-year-old son in Texas. His Tajweed accent and friendly behavior make my son look forward to class daily."</p>
+                    <div class="client-info">
+                        <h4>Father of Hamza</h4>
+                        <span>USA (Texas)</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"We requested a female teacher for our daughter and Hafiz Abdullah's academy arranged a superb teacher. Highly professional service based in KSA."</p>
+                    <div class="client-info">
+                        <h4>Mrs. Fatima Khan</h4>
+                        <span>London, UK</span>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p>"Affordable fees and top notch Hifz revision methods. My daughter has memorized 5 Juz smoothly under Hafiz Abdullah's guidance."</p>
+                    <div class="client-info">
+                        <h4>Tariq Mahmood</h4>
+                        <span>Lahore, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding" id="faq">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Got Questions?</span>
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-desc">Find quick answers to common queries about our online classes.</p>
+            </div>
+
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How are the live classes conducted?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Classes are conducted 1-on-1 via Zoom or Google Meet with live screen sharing of Quran and Qaida pages for clear interaction.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Are female Quran teachers available for sisters and young girls?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes, qualified and certified female Quran teachers are available for female students and young children upon request.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What is the recommended age to enroll a child?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Children as young as 4.5 to 5 years old can start with the Noorani Qaida course in a fun and supportive environment.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I pay the monthly fee?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Fee payment can be made conveniently via Bank Transfer, Wise, PayPal, or local KSA/Pakistan payment methods after completing your 2 free trial classes.
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I choose custom class timings?</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Timings are flexible and tailored according to your local time zone (USA, UK, Gulf, or Pakistan).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Free Trial Form Section -->
+    <section class="section-padding" id="contact">
+        <div class="container">
+            <div class="text-center">
+                <span class="section-subtitle">Register Today</span>
+                <h2 class="section-title">Book Your Free Trial Class</h2>
+                <p class="section-desc">Fill out the details below and experience 2 full trial classes completely free!</p>
+            </div>
+
+            <div class="contact-container">
+                <form id="trialForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parentName">Parent / Student Name</label>
+                            <input type="text" id="parentName" class="form-control" placeholder="e.g. Abdullah Khan" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="studentAge">Student Age</label>
+                            <input type="number" id="studentAge" class="form-control" placeholder="e.g. 8" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="country">Country</label>
+                            <input type="text" id="country" class="form-control" placeholder="e.g. USA, Saudi Arabia, UK" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp Number</label>
+                            <input type="tel" id="whatsapp" class="form-control" placeholder="+1 234 567 890" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="courseSelect">Select Course</label>
+                        <select id="courseSelect" class="form-control" required>
+                            <option value="">-- Choose a Course --</option>
+                            <option value="Noorani Qaida">Noorani Qaida</option>
+                            <option value="Nazra Quran">Nazra Quran</option>
+                            <option value="Hifz-e-Quran">Hifz-e-Quran</option>
+                            <option value="Tajweed & Qirat">Tajweed & Qirat</option>
+                            <option value="Tarjuma & Tafseer">Tarjuma & Tafseer</option>
+                            <option value="Islamic Studies for Kids">Islamic Studies for Kids</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold form-submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i> Book My Free Trial
+                    </button>
+                </form>
+
+                <div id="form-success-msg">
+                    ✨ JazakAllah! Hafiz Abdullah will contact you on WhatsApp within 2 hours.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <h2>Hafiz Abdullah</h2>
+                <p>LEARN QURAN ONLINE WITH TAJWEED</p>
+            </div>
+
+            <ul class="footer-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Hafiz Abdullah - Learn Quran Online. All Rights Reserved.</p>
+                <p>Powered by <a href="https://multicraftagency.site" class="agency-link" target="_blank">Multicraft Agency</a></p>
+                <p class="ikhlaas-tag">Made with Ikhlaas</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/?text=Assalamu%20Alaikum,%20I%20am%20interested%20in%20taking%20a%20Free%20Trial%20Class" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = id = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close Mobile Menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // FAQ Accordion Toggle
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isOpen = item.classList.contains('active');
+                faqItems.forEach(i => i.classList.remove('active'));
+                if (!isOpen) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Form Submit Handler
+        const trialForm = document.getElementById('trialForm');
+        const successMsg = document.getElementById('form-success-msg');
+
+        trialForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            trialForm.style.display = 'none';
+            successMsg.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
